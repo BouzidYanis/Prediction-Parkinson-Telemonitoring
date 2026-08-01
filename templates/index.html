@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkinson IA</title>
+    <meta name="description" content="Application IA pour la prédiction des scores UPDRS dans la maladie de Parkinson">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='images/icone.png') }}" type="image/x-icon">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="nav-left">
+                <div class="logo">
+                    <a href="#Accueil" aria-label="ParkinsonIA Home">Parkinson<span>IA</span></a>
+                </div>
+            </div>
+            <div class="bars" aria-label="Menu" role="button" tabindex="0">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+        
+        <!-- HERO SECTION -->
+        <div class="swiper heroSwiper">
+            <div class="swiper-wrapper">
+                <!-- slide 1 -->
+                <div class="swiper-slide">
+                    <div class="hero-header">
+                        <div class="hero-content">
+                            <h1>Diagnostic Assisté par IA pour la Maladie de Parkinson</h1>
+                            <p>Notre technologie avancée analyse les paramètres vocaux pour prédire les scores UPDRS avec précision, aidant les cliniciens dans leur évaluation.</p>
+                            <div class="hero-cta">
+                                <a href="#services" class="cta-primary">Essayer maintenant</a>
+                                <i class="ri-arrow-right-up-long-line"></i>
+                            </div>
+                        </div>
+                        <div class="hero-img">
+                            <img src="{{ url_for('static', filename='images/hero-1.webp') }}" alt="IA médicale" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+                <!--Slide 2--> 
+                <div class="swiper-slide">
+                    <div class="hero-header">
+                        <div class="hero-content">
+                            <h1>Analyse Vocale Précise</h1>
+                            <p>Détection des variations subtiles dans la voix pour une évaluation objective des symptômes parkinsoniens.</p>
+                            <div class="hero-cta">
+                                <a href="#about" class="cta-primary">En savoir plus</a>
+                                <i class="ri-arrow-right-up-long-line"></i>
+                            </div>
+                        </div>
+                        <div class="hero-img">
+                            <img src="{{ url_for('static', filename='images/hero-2.webp') }}" alt="Analyse vocale" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="swiper-pagination"></div>
+            
+            <div class="swiper-button-prev swiper-btn swiper-btn_prev" aria-label="Previous slide">
+                <i class="ri-arrow-left-s-line"></i>
+            </div>
+            <div class="swiper-button-next swiper-btn swiper-btn_next" aria-label="Next slide">
+                <i class="ri-arrow-right-s-line"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Sections -->
+    <main>
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <h2 class="section-title">Notre Travail</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Notre équipe a développé un modèle d'intelligence artificielle capable de prédire les scores UPDRS (Unified Parkinson's Disease Rating Scale) à partir de caractéristiques vocales avec une précision remarquable.</p>
+                        <ul class="features-list">
+                            <li><i class="ri-checkbox-circle-line"></i> Modèles Random Forest optimisés</li>
+                            <li><i class="ri-checkbox-circle-line"></i> Précision R² > 0.85 sur les données de test</li>
+                            <li><i class="ri-checkbox-circle-line"></i> Analyse de 18 paramètres vocaux clés</li>
+                            <li><i class="ri-checkbox-circle-line"></i> Validation clinique en cours</li>
+                        </ul>
+ 
+                    </div>
+                    <div class="about-image">
+                        <img src="{{ url_for('static', filename='images/equipe.png') }}" alt="Équipe de recherche" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section services-section">
+            <div class="container">
+                <h2 class="section-title">Nos Services de Prédiction</h2>
+                <div class="services-grid">
+                    <!-- Service 1 - Motor UPDRS -->
+                    <div class="service-card" id="motor-service">
+                        <div class="service-icon">
+                            <i class="ri-brain-line"></i>
+                        </div>
+                        <h3>Prédiction Motor UPDRS</h3>
+                        <p>Évaluation des symptômes moteurs de la maladie de Parkinson à partir des caractéristiques vocales.</p>
+                        <button class="service-button" onclick="showForm('motor')">Utiliser ce service</button>
+                    </div>
+                    
+                    <!-- Service 2 - Total UPDRS -->
+                    <div class="service-card" id="total-service">
+                        <div class="service-icon">
+                            <i class="ri-line-chart-line"></i>
+                        </div>
+                        <h3>Prédiction Total UPDRS</h3>
+                        <p>Score global combinant les symptômes moteurs et non-moteurs pour une évaluation complète.</p>
+                        <button class="service-button" onclick="showForm('total')">Utiliser ce service</button>
+                    </div>
+                </div>
+
+                <!-- Formulaire de prédiction -->
+                <!-- Formulaire de prédiction MIS À JOUR -->
+                <div class="prediction-form-container" id="prediction-form">
+                    <h3 id="form-title">Prédiction Motor UPDRS</h3>
+                    <form id="updrs-form">
+                        <div class="form-grid">
+                            <!-- Colonne 1 -->
+                            <div class="form-column">
+                                <div class="form-group">
+                                    <label for="age">Âge</label>
+                                    <input type="number" id="age" name="age" min="30" max="100" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="jitter_percent">Jitter(%)</label>
+                                    <input type="number" id="jitter_percent" name="Jitter(%)" step="0.00001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="jitter_abs">Jitter(Abs)</label>
+                                    <input type="number" id="jitter_abs" name="Jitter(Abs)" step="0.000001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="jitter_rap">Jitter:RAP</label>
+                                    <input type="number" id="jitter_rap" name="Jitter:RAP" step="0.00001" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Colonne 2 -->
+                            <div class="form-column">
+                                <div class="form-group">
+                                    <label for="jitter_ppq5">Jitter:PPQ5</label>
+                                    <input type="number" id="jitter_ppq5" name="Jitter:PPQ5" step="0.00001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="jitter_ddp">Jitter:DDP</label>
+                                    <input type="number" id="jitter_ddp" name="Jitter:DDP" step="0.00001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="shimmer">Shimmer</label>
+                                    <input type="number" id="shimmer" name="Shimmer" step="0.00001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="shimmer_db">Shimmer(dB)</label>
+                                    <input type="number" id="shimmer_db" name="Shimmer(dB)" step="0.001" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Colonne 3 -->
+                            <div class="form-column">
+                                <div class="form-group">
+                                    <label for="shimmer_apq3">Shimmer:APQ3</label>
+                                    <input type="number" id="shimmer_apq3" name="Shimmer:APQ3" step="0.00001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="shimmer_apq5">Shimmer:APQ5</label>
+                                    <input type="number" id="shimmer_apq5" name="Shimmer:APQ5" step="0.00001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="shimmer_apq11">Shimmer:APQ11</label>
+                                    <input type="number" id="shimmer_apq11" name="Shimmer:APQ11" step="0.00001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="shimmer_dda">Shimmer:DDA</label>
+                                    <input type="number" id="shimmer_dda" name="Shimmer:DDA" step="0.00001" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Colonne 4 -->
+                            <div class="form-column">
+                                <div class="form-group">
+                                    <label for="nhr">NHR</label>
+                                    <input type="number" id="nhr" name="NHR" step="0.00001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="hnr">HNR</label>
+                                    <input type="number" id="hnr" name="HNR" step="0.01" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="rpde">RPDE</label>
+                                    <input type="number" id="rpde" name="RPDE" step="0.0001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="dfa">DFA</label>
+                                    <input type="number" id="dfa" name="DFA" step="0.0001" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Colonne 5 -->
+                            <div class="form-column">
+                                <div class="form-group">
+                                    <label for="ppe">PPE</label>
+                                    <input type="number" id="ppe" name="PPE" step="0.0001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="sex">Sexe</label>
+                                    <select id="sex" name="sex" required>
+                                        <option value="0">Femme</option>
+                                        <option value="1">Homme</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="example-data">Remplir avec des exemples</label>
+                                    <select id="example-data" class="example-select" onchange="fillExampleData()">
+                                        <option value="">Sélectionner...</option>
+                                        <option value="mild">Cas léger</option>
+                                        <option value="moderate">Cas modéré</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <button type="button" class="form-button reset" onclick="resetForm()">Réinitialiser</button>
+                            <button type="submit" class="form-button submit">Prédire</button>
+                        </div>
+                    </form>
+                    
+                    <div class="prediction-result" id="prediction-result">
+                        <h4>Résultat de la prédiction:</h4>
+                        <div class="result-value" id="result-value">--</div>
+                        <div class="confidence-interval" id="confidence-interval">Précision: --</div>
+                        <div class="result-details" id="result-details"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ParkinsonIA</h3>
+                    <p>Solution innovante d'évaluation des symptômes parkinsoniens par analyse vocale et intelligence artificielle.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#about">Notre travail</a></li>
+                        <li><a href="#services">Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <address>
+                        <p><i class="ri-mail-line"></i> meribai.abdeldjalil@gmail.com</p>
+                        <p><i class="ri-phone-line"></i> +213 40 18 35 83 </p>
+                    </address>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ParkinsonIA. Tous droits réservés.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" aria-label="Back to top">
+        <i class="ri-arrow-up-line"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script>
+        // Gestion du formulaire
+        let currentPredictionType = 'motor';
+        
+        function showForm(type) {
+            currentPredictionType = type;
+            const formTitle = document.getElementById('form-title');
+            formTitle.textContent = `Prédiction ${type === 'motor' ? 'Motor UPDRS' : 'Total UPDRS'}`;
+            
+            document.getElementById('prediction-form').style.display = 'block';
+            document.getElementById('prediction-result').style.display = 'none';
+            
+            // Scroll vers le formulaire
+            document.getElementById('prediction-form').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetForm() {
+            document.getElementById('updrs-form').reset();
+            document.getElementById('prediction-result').style.display = 'none';
+        }
+        
+        function fillExampleData() {
+            const exampleType = document.getElementById('example-data').value;
+            if (!exampleType) return;
+            
+            const examples = {
+                mild: {
+                    age: 65,
+                    "Jitter(%)": 0.0035,
+                    "Jitter(Abs)": 0.000025,
+                    "Jitter:RAP": 0.0018,
+                    "Jitter:PPQ5": 0.0016,
+                    "Jitter:DDP": 0.0054,
+                    "Shimmer": 0.018,
+                    "Shimmer(dB)": 0.165,
+                    "Shimmer:APQ3": 0.0085,
+                    "Shimmer:APQ5": 0.0092,
+                    "Shimmer:APQ11": 0.014,
+                    "Shimmer:DDA": 0.010,
+                    "NHR": 0.012,
+                    "HNR": 22.5,
+                    "RPDE": 0.48,
+                    "DFA": 0.72,
+                    "PPE": 0.18,
+                    "sex": 1
+                },
+                moderate: {
+                    age: 72,
+                    "Jitter(%)": 0.0066,
+                    "Jitter(Abs)": 0.000034,
+                    "Jitter:RAP": 0.0040,
+                    "Jitter:PPQ5": 0.0032,
+                    "Jitter:DDP": 0.0120,
+                    "Shimmer": 0.0256,
+                    "Shimmer(dB)": 0.230,
+                    "Shimmer:APQ3": 0.0144,
+                    "Shimmer:APQ5": 0.0131,
+                    "Shimmer:APQ11": 0.0166,
+                    "Shimmer:DDA": 0.015,
+                    "NHR": 0.022,
+                    "HNR": 19.8,
+                    "RPDE": 0.56,
+                    "DFA": 0.65,
+                    "PPE": 0.28,
+                    "sex": 1
+                }
+            };
+            
+            const data = examples[exampleType];
+            for (const [key, value] of Object.entries(data)) {
+                document.querySelector(`[name="${key}"]`).value = value;
+            }
+        }
+        
+        // Soumission du formulaire via AJAX
+        document.getElementById('updrs-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collecter les données du formulaire
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = parseFloat(value);
+            });
+            
+            // Ajouter le type de prédiction
+            data['prediction_type'] = currentPredictionType;
+            
+            // Envoyer les données au serveur
+            fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Afficher le résultat
+                const resultElement = document.getElementById('result-value');
+                const confidenceElement = document.getElementById('confidence-interval');
+                const detailsElement = document.getElementById('result-details');
+                
+                resultElement.textContent = data.prediction.toFixed(2);
+                confidenceElement.textContent = `Précision: ±${data.confidence.toFixed(2)}`;
+                
+                // Interprétation du résultat
+                let interpretation = "";
+                if (currentPredictionType === 'motor') {
+                    if (data.prediction < 15) interpretation = "Stade précoce - Symptômes légers";
+                    else if (data.prediction < 30) interpretation = "Stade modéré - Symptômes modérés";
+                            else interpretation = "Stade avancé - Symptômes sévères";
+                } else {
+                    if (data.prediction < 30) interpretation = "Stade précoce - Impact limité";
+                    else if (data.prediction < 60) interpretation = "Stade modéré - Impact significatif";
+                            else interpretation = "Stade avancé - Impact majeur";
+                }
+                
+                detailsElement.textContent = `Interprétation: ${interpretation}`;
+                document.getElementById('prediction-result').style.display = 'block';
+                
+                // Scroll vers le résultat
+                document.getElementById('prediction-result').scrollIntoView({ behavior: 'smooth' });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Une erreur est survenue lors de la prédiction.');
+            });
+        });
+    </script>
+</body>
+</html>
